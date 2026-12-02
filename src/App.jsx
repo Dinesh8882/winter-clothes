@@ -4,7 +4,7 @@ import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import {
   FiArrowDownRight,
   FiArrowLeft,
-  FiArrowRigh as FiArrowRight,
+  FiArrowRight,
   FiCheck,
   FiChevronDown,
   FiHeart,
@@ -16,7 +16,7 @@ import {
   FiShoppingBag,
   FiTrash2,
   FiTruck,
-  FiX,
+  FiX
 } from 'react-icons/fi'
 import { useCart } from './CartContext.jsx'
 import { imageUrl, products } from './products.js'
