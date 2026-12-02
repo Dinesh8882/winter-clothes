@@ -28,7 +28,6 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <>
       <div className="announcement text-center">A little warmth, on us — free shipping over $150 <span>✳</span></div>
       <header className="site-header">
         <div className="header-inner">
