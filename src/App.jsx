@@ -4,7 +4,7 @@ import { Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom'
 import {
   FiArrowDownRight,
   FiArrowLeft,
-  FiArrowRight,
+  FiArrowRigh as FiArrowRight,
   FiCheck,
   FiChevronDown,
   FiHeart,
@@ -28,7 +28,7 @@ function Header() {
 
   return (
     <>
-      
+
       <div className="announcement text-center">A little warmth, on us — free shipping over $150 <span>✳</span></div>
       <header className="site-header">
         <div className="header-inner">
@@ -278,7 +278,7 @@ export default function App() {
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer></footer>
+      <Footer />
     </div>
   )
 }
