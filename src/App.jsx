@@ -23,7 +23,7 @@ import { imageUrl, products } from './products.js'
 // const categories = ['All pieces', 'Outerwear', 'Knitwear', 'Layers', 'Accessories']
 
 function Header() {
-  const { count } = useCart()
+  // const { c?ount } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
