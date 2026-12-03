@@ -20,10 +20,10 @@ import {
 } from 'react-icons/fi'
 import { useCart } from './CartContext.jsx'
 import { imageUrl, products } from './products.js'
-// const categories = ['All pieces', 'Outerwear', 'Knitwear', 'Layers', 'Accessories']
+const categories = ['All pieces', 'Outerwear', 'Knitwear', 'Layers', 'Accessories']
 
 function Header() {
-  // const { c?ount } = useCart()
+  const { count } = useCart()
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
