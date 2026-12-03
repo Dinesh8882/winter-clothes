@@ -3,7 +3,7 @@ import ProductGrid from '../components/ProductGrid.jsx'
 
 export default function HomePage() {
   return (
-    <main className="store-home">
+    <main>
       <Hero />
       <ProductGrid />
     </main>

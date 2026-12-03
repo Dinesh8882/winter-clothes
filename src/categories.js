@@ -6,12 +6,12 @@ export const clothingCategories = [
     id: 'hoodies',
     name: 'Hoodies',
     image: butterflyHoodie,
-    imagePosition: 'center 42%',
+    imagePositionClass: 'object-[center_42%]',
   },
   {
     id: 'half-sleeve-check-t-shirts',
     name: 'Half-Sleeve Check T-Shirts',
     image: modernShirt,
-    imagePosition: 'center',
+    imagePositionClass: 'object-center',
   },
 ]

@@ -11,7 +11,7 @@ import ProductDetailPage from './pages/ProductDetailPage.jsx'
 
 export default function App() {
   return (
-    <div className="app-shell">
+    <div className="overflow-hidden">
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
