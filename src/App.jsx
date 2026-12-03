@@ -20,7 +20,7 @@ import {
 } from 'react-icons/fi'
 import { useCart } from './CartContext.jsx'
 import { imageUrl, products } from './products.js'
-const categories = ['All pieces', 'Outerwear', 'Knitwear', 'Layers', 'Accessories']
+// const categories = ['All pieces', 'Outerwear', 'Knitwear', 'Layers', 'Accessories']
 
 function Header() {
   const { count } = useCart()
