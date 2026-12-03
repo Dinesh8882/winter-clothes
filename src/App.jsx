@@ -32,9 +32,9 @@ function Header() {
       <div className="announcement text-center">A little warmth, on us — free shipping over $150 <span>✳</span></div>
       <header className="site-header">
         <div className="header-inner">
-          <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
+          {/* <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <FiX /> : <FiMenu />}
-          </button>
+          </button> */}
           <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
             <NavLink to="/" onClick={() => setMenuOpen(false)}>Shop</NavLink>
             <a href="/#our-story" onClick={() => setMenuOpen(false)}>Our story</a>
