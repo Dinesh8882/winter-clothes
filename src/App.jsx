@@ -30,10 +30,9 @@ function Header() {
       <div className="announcement text-center">Delivery is available only in Rohini. We cannot deliver outside Rohini.</div>
       <header className="site-header">
         <div className="header-inner">
-          <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
+          {/* <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
-          <Link className="wordmark" to="/" aria-label="Northline home">northline<span>®</span></Link>
           <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
             <NavLink to="/" end onClick={() => setMenuOpen(false)}>Shop</NavLink>
             <NavLink to="/limited-left" onClick={() => setMenuOpen(false)}>Limited left</NavLink>
