@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FiCheck, FiHeart, FiPlus } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 import { useCart } from '../CartContext.jsx'
 import { imageUrl } from '../products.js'
 
@@ -16,13 +17,15 @@ export default function ProductCard({ product, index = 0 }) {
   return (
     <article className="product-card" style={{ '--card-index': index }}>
       <div className="product-image-wrap">
-        <img
-          className="product-image"
-          src={imageUrl(product.image, 900)}
-          alt={product.name}
-          style={{ objectPosition: product.imagePosition }}
-          loading="lazy"
-        />
+        <Link to={`/product/${product.id}`} aria-label={`View ${product.name}`}>
+          <img
+            className="product-image"
+            src={imageUrl(product.image, 900)}
+            alt={product.name}
+            style={{ objectPosition: product.imagePosition }}
+            loading="lazy"
+          />
+        </Link>
         {product.stock > 0 && product.stock <= 5 && (
           <span className="product-badge">Only {product.stock} left in stock!</span>
         )}
@@ -34,7 +37,7 @@ export default function ProductCard({ product, index = 0 }) {
         </button>
       </div>
       <div className="product-info">
-        <h3 className="product-name">{product.name}</h3>
+        <h3 className="product-name"><Link to={`/product/${product.id}`}>{product.name}</Link></h3>
         <span className="product-price">${product.price}</span>
       </div>
     </article>

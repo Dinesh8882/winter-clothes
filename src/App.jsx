@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
+import { Link, NavLink, Route, Routes, useParams, useSearchParams } from 'react-router-dom'
 
 import {
   FiArrowLeft,
@@ -33,12 +33,12 @@ function Header() {
           <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <FiX /> : <FiMenu />}
           </button>
-          <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
-            <NavLink to="/" onClick={() => setMenuOpen(false)}>Shop</NavLink>
-            <a href="/#limited-left" onClick={() => setMenuOpen(false)}>Limited left</a>
-            <a href="/#categories" onClick={() => setMenuOpen(false)}>Categories</a>
-          </nav>
           <Link className="wordmark" to="/" aria-label="Northline home">northline<span>®</span></Link>
+          <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
+            <NavLink to="/" end onClick={() => setMenuOpen(false)}>Shop</NavLink>
+            <NavLink to="/limited-left" onClick={() => setMenuOpen(false)}>Limited left</NavLink>
+            <NavLink to="/categories" onClick={() => setMenuOpen(false)}>Categories</NavLink>
+          </nav>
           <Link to="/cart" className="bag-link" aria-label={`Shopping bag, ${count} items`}>
             <span className="bag-label">Your bag</span>
             <FiShoppingBag />
@@ -56,13 +56,14 @@ function ProductGrid({ title = 'Shop Clothing' }) {
   const visibleProducts = categoryFromUrl
     ? storefrontProducts.filter((product) => product.category === categoryFromUrl)
     : storefrontProducts
+  const pageTitle = categoryFromUrl || title
 
   return (
     <section className="shop-section" id="shop">
       <div className="section-heading">
         <div>
           <p className="eyebrow">CLOTHING</p>
-          <h2>{title}</h2>
+          <h2>{pageTitle}</h2>
         </div>
         <a className="text-link desktop-link" href="#shop">Shop all pieces <FiArrowRight /></a>
       </div>
@@ -73,12 +74,97 @@ function ProductGrid({ title = 'Shop Clothing' }) {
   )
 }
 
+function Hero() {
+  return (
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <img
+          className="hero-image"
+          src={imageUrl('photo-1483985988355-763728e1935b', 1800)}
+          alt="Winter clothing collection in a warm fashion setting"
+        />
+        <div className="hero-shade" />
+        <div className="hero-copy">
+          <p className="eyebrow hero-eyebrow"><span /> NEW SEASON / 2026</p>
+          <h1 id="hero-title">Winter,<br /><em>made wearable.</em></h1>
+          <p className="hero-description">Layered comfort. Clean silhouettes.<br />Cold-weather clothing for every day in Rohini.</p>
+          <a className="button button-light" href="#shop">Shop the collection <FiArrowRight /></a>
+        </div>
+        <div className="hero-stamp">
+          CURATED FOR<br /><i>NORTHLINE</i><br />WINTER 26
+        </div>
+        <div className="hero-note">
+          <span>01</span>
+          <span>THE WINTER EDIT</span>
+          <FiArrowRight />
+        </div>
+      </section>
+      <div className="benefit-strip" aria-label="Store benefits">
+        <div><FiTruck /><span>Rohini delivery only</span></div>
+        <div><FiShield /><span>Secure demo checkout</span></div>
+        <div><span>Free delivery over $150</span></div>
+      </div>
+    </>
+  )
+}
+
 function HomePage() {
   return (
     <main className="store-home">
-      <LimitedStock />
-      <ClothingCategories />
+      <Hero />
       <ProductGrid />
+    </main>
+  )
+}
+
+function LimitedStockPage() {
+  return (
+    <main className="store-home">
+      <LimitedStock />
+    </main>
+  )
+}
+
+function CategoriesPage() {
+  return (
+    <main className="store-home">
+      <ClothingCategories />
+    </main>
+  )
+}
+
+function ProductDetailPage() {
+  const { productId } = useParams()
+  const product = storefrontProducts.find((item) => item.id === productId)
+  const { addItem } = useCart()
+
+  if (!product) {
+    return <main className="page-shell empty-checkout"><p className="eyebrow">PRODUCT NOT FOUND</p><h1>This piece is unavailable.</h1><Link className="button button-dark" to="/">Back to clothing <FiArrowRight /></Link></main>
+  }
+
+  return (
+    <main className="product-detail-page">
+      <Link className="back-link" to="/"><FiArrowLeft /> Back to clothing</Link>
+      <div className="product-detail-layout">
+        <div className="product-detail-image-wrap">
+          <img src={imageUrl(product.image, 1200)} alt={product.name} style={{ objectPosition: product.imagePosition }} />
+          {product.stock > 0 && product.stock <= 5 && <span className="product-badge">Only {product.stock} left</span>}
+        </div>
+        <div className="product-detail-copy">
+          <p className="eyebrow">{product.category}</p>
+          <h1>{product.name}</h1>
+          <p className="detail-price">${product.price}</p>
+          <p className="detail-description">{product.description}</p>
+          <dl className="detail-specs">
+            <div><dt>Color</dt><dd>{product.color}</dd></div>
+            <div><dt>Material</dt><dd>{product.material}</dd></div>
+            <div><dt>Fit</dt><dd>{product.fit}</dd></div>
+            <div><dt>Sleeve</dt><dd>{product.sleeve}</dd></div>
+          </dl>
+          <button className="button button-dark detail-add" onClick={() => addItem(product)}>Add to bag <FiPlus /></button>
+          <p className="detail-stock">{product.stockLabel}</p>
+        </div>
+      </div>
     </main>
   )
 }
@@ -181,6 +267,9 @@ export default function App() {
       <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/limited-left" element={<LimitedStockPage />} />
+        <Route path="/categories" element={<CategoriesPage />} />
+        <Route path="/product/:productId" element={<ProductDetailPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="*" element={<NotFound />} />
