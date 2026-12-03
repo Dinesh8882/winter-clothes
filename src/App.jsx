@@ -33,7 +33,7 @@ function Header() {
       <header className="site-header">
         <div className="header-inner">
           <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <FiX /> : <FiMenu />}
+            {/* {menuOpen ? <FiX /> : <FiMenu />} */}
           </button>
           <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
             <NavLink to="/" onClick={() => setMenuOpen(false)}>Shop</NavLink>
