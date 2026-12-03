@@ -14,7 +14,7 @@ export default function LimitedStock() {
           <p className="eyebrow">GOING FAST</p>
           <h2 id="limited-stock-title">Limited Left</h2>
         </div>
-        <a className="text-link desktop-link" href="#shop">View all pieces <FiArrowRight /></a>
+        <a className="text-link desktop-link" href="/#shop">View all pieces <FiArrowRight /></a>
       </div>
       <div className="product-grid">
         {limitedProducts.map((product) => (
