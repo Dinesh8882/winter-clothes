@@ -31,7 +31,7 @@ export default function ProductCard({ product }) {
         <button className="absolute top-[10px] right-[10px] grid size-[31px] place-items-center rounded-full border-0 bg-white/95 text-[15px] text-[#282828] shadow-[0_1px_5px_rgba(0,0,0,.12)] hover:text-[#bd3434] max-[640px]:top-2 max-[640px]:right-2 max-[640px]:size-[30px] max-[640px]:text-[13px]" aria-label={`Save ${product.name} to favorites`}>
           <FiHeart />
         </button>
-        <button className="absolute right-[10px] bottom-[10px] left-[10px] flex h-[37px] translate-y-[6px] items-center justify-center gap-2 rounded-[5px] border-0 bg-[rgba(25,25,25,.92)] text-[10px] text-white opacity-0 transition-[opacity,transform] group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 max-[640px]:right-[6px] max-[640px]:bottom-[6px] max-[640px]:left-[6px] max-[640px]:h-9 max-[640px]:translate-y-0 max-[640px]:text-[9px] max-[640px]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
+        <button onClick={handleAdd} className="absolute right-[10px] bottom-[10px] left-[10px] flex h-[37px] translate-y-[6px] items-center justify-center gap-2 rounded-[5px] border-0 bg-[rgba(25,25,25,.92)] text-[10px] text-white opacity-0 transition-[opacity,transform] group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 max-[640px]:right-[6px] max-[640px]:bottom-[6px] max-[640px]:left-[6px] max-[640px]:h-9 max-[640px]:translate-y-0 max-[640px]:text-[9px] max-[640px]:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
           {added ? <><FiCheck /> Added to bag</> : <><FiPlus /> Quick add</>}
         </button>
       </div>
